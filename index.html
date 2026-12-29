@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>OneTap: use a computer with a single switch</title>
+<meta name="description" content="Type, turn on lights and play a game using only the space bar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>OneTap</h1>
+  <p>Some people can move only one muscle. Here is a computer that works with just that: press <kbd>Space</kbd>, or the big button, when the yellow highlight reaches what you want.</p>
+</header>
+
+<main>
+  <section class="device" aria-label="One-switch computer">
+    <div class="bar">
+      <button id="start">Start scanning</button>
+      <span id="where">Home</span>
+      <span id="stats">0 presses</span>
+    </div>
+    <div id="challenge" class="challenge" hidden></div>
+    <div id="output" class="output" aria-live="polite"></div>
+    <div id="screen" class="screen"></div>
+    <button id="switch" class="switch">Press</button>
+  </section>
+
+  <aside>
+    <section>
+      <h2>Take the challenge</h2>
+      <p>Type <b>thank you</b> twice: first with a basic alphabet grid, then with the improvements on.</p>
+      <button id="try">Start round 1</button>
+      <div id="results"></div>
+    </section>
+    <section class="controls">
+      <h2>How it scans</h2>
+      <label>Method
+        <select id="method">
+          <option value="rowcol">Row, then letter</option>
+          <option value="linear">One at a time</option>
+          <option value="huffman">Common letters first (Huffman tree)</option>
+        </select>
+      </label>
+      <label>Letter order
+        <select id="layout">
+          <option value="abc">ABC</option>
+          <option value="qwerty">QWERTY</option>
+          <option value="frequency" selected>Optimized for English</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="predict" checked> Predict words</label>
+      <label class="check"><input type="checkbox" id="auto" checked> Adapt the speed to me</label>
+      <label>Step time <output id="speedOut"></output>
+        <input type="range" id="speed" min="300" max="2000" step="50" value="900">
+      </label>
+    </section>
+  </aside>
+</main>
+
+<section class="lab">
+  <h2>Which design is fastest?</h2>
+  <p>A simulated user types your phrase on every design without mistakes. Shorter bars are better. Prediction helps most on everyday sentences like the ones it learned from, so try an unusual one too.</p>
+  <label>Phrase <input id="phrase" value="i would like some water" maxlength="60"></label>
+  <table id="table"></table>
+</section>
+
+<section class="why">
+  <p>This is a demonstration, not a medical device.</p>
+</section>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
